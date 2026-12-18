@@ -3,6 +3,180 @@ import { useRef, useState } from 'react'
 
 const results = [
   {
+    race: 'Bokeški maraton Tivat–Kotor',
+    date: '13.12.2026.',
+    year: '2026',
+    flag: '🇲🇪',
+    athletes: [
+      { name: 'Božidar Mihić', km: '42.2 km', time: '3:36:58', note: '114./470 ukupno, 30./95 AG' },
+    ],
+  },
+  {
+    race: '4. kolo IZL Nova Vas (Brtonigla)',
+    date: '13.12.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Antonio Puniš', km: '7 km', time: '00:24:23', note: '' },
+      { name: 'Marko Horvat', km: '7 km', time: '00:25:43', note: '' },
+      { name: 'Fran Volović', km: '7 km', time: '00:30:18', note: '' },
+      { name: 'Valentina Vitasović', km: '7 km', time: '00:39:31', note: '' },
+      { name: 'Damir Jurišević', km: '7 km', time: '00:43:48', note: '' },
+    ],
+  },
+  {
+    race: 'HYROX Varaždin',
+    date: '12.12.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Mate Ćutuk', km: 'Muški parovi PRO', time: '0:53:04', note: '22. u kategoriji, 49. ukupno' },
+    ],
+  },
+  {
+    race: 'Adventska utrka Poreč 2026',
+    date: '12.12.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Marko Horvat', km: '5 km', time: '00:16:51', note: '1. mjesto' },
+      { name: 'Dean Brebrić', km: '5 km', time: '00:20:16', note: '' },
+      { name: 'Goran Saršon', km: '5 km', time: '00:20:37', note: '' },
+      { name: 'Luka Puniš', km: '5 km', time: '00:20:38', note: '' },
+      { name: 'Valentina Vitasović', km: '5 km', time: '00:25:17', note: '' },
+      { name: 'Damir Jurišević', km: '5 km', time: '00:26:34', note: '' },
+    ],
+  },
+  {
+    race: 'IRONMAN Oman',
+    date: '5.12.2026.',
+    year: '2026',
+    flag: '🇴🇲',
+    athletes: [
+      { name: 'Mislav Kemec', km: '222 km (bez plivanja)', time: '7:55:49', note: '4. mjesto M35-39, 29. ukupno' },
+      { name: 'Đurđica Orepić', km: '222 km (bez plivanja)', time: '9:43:35', note: '1. mjesto F60-64' },
+    ],
+  },
+  {
+    race: '24. Mezza Maratona Città di Palmanova',
+    date: '29.11.2026.',
+    year: '2026',
+    flag: '🇮🇹',
+    athletes: [
+      { name: 'Antonio Puniš', km: '21.1 km', time: '1:16:15', note: '40. mjesto' },
+      { name: 'Marko Horvat', km: '21.1 km', time: '1:18:01', note: '53. mjesto' },
+      { name: 'Nenad Puškarić', km: '21.1 km', time: '1:31:50', note: '' },
+      { name: 'Mladen Kerin', km: '21.1 km', time: '1:31:57', note: '' },
+    ],
+  },
+  {
+    race: 'Novigrad Cittanova Run 2026 – polumaraton',
+    date: '29.11.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Goran Saršon', km: '22 km', time: '01:46:11', note: '' },
+      { name: 'Luka Puniš', km: '22 km', time: '01:49:21', note: 'Prvi polumaraton (HM 1:44:01)' },
+      { name: 'Valentina Vitasović', km: '22 km', time: '02:13:11', note: '' },
+    ],
+  },
+  {
+    race: '3. kolo IZL Pazin',
+    date: '29.11.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Stefan Aleksić', km: '7 km', time: '00:35:02', note: '' },
+      { name: 'Mateo Popić', km: '7 km', time: '00:36:51', note: '' },
+    ],
+  },
+  {
+    race: 'Vrbanovica Trail Kastelir',
+    date: '28.11.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Dean Brebrić', km: '12.5 km', time: '1:16:19', note: '' },
+      { name: 'Damir Jurišević', km: '12.5 km', time: '2:05:34', note: '' },
+    ],
+  },
+  {
+    race: '2. kolo IZL Sv. Petar u Šumi',
+    date: '22.11.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Antonio Puniš', km: '6.2 km', time: '00:21:33', note: '1. mjesto' },
+      { name: 'Marko Horvat', km: '6.2 km', time: '00:22:36', note: '' },
+      { name: 'Fran Volović', km: '6.2 km', time: '00:24:37', note: '' },
+      { name: 'Luka Puniš', km: '6.2 km', time: '00:27:00', note: '' },
+      { name: 'Mladen Kerin', km: '6.2 km', time: '00:28:22', note: '' },
+      { name: 'Stefan Aleksić', km: '6.2 km', time: '00:29:34', note: '' },
+      { name: 'Mateo Popić', km: '6.2 km', time: '00:33:33', note: '' },
+      { name: 'Damir Jurišević', km: '6.2 km', time: '00:37:51', note: '' },
+    ],
+  },
+  {
+    race: '1. Koza Trail Bičići',
+    date: '14.11.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Antonio Puniš', km: '5 km', time: '00:17:33', note: '1. mjesto (od 145)' },
+      { name: 'Damir Jurišević', km: '5 km', time: '00:31:01', note: '' },
+    ],
+  },
+  {
+    race: '1. kolo IZL Medulin',
+    date: '8.11.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Marko Horvat', km: '6.8 km', time: '00:22:53', note: '2. mjesto' },
+      { name: 'Antonio Puniš', km: '6.8 km', time: '00:23:17', note: '' },
+      { name: 'Zdravko Rajič', km: '6.8 km', time: '00:28:21', note: '' },
+      { name: 'Mladen Kerin', km: '6.8 km', time: '00:28:30', note: '' },
+      { name: 'Luka Puniš', km: '6.8 km', time: '00:29:27', note: '36. mjesto' },
+      { name: 'Stefan Aleksić', km: '6.8 km', time: '00:33:14', note: '' },
+      { name: 'Mateo Popić', km: '6.8 km', time: '00:36:54', note: '' },
+      { name: 'Damir Jurišević', km: '6.8 km', time: '00:38:04', note: '' },
+    ],
+  },
+  {
+    race: 'Obala Ultra Trail',
+    date: '7.11.2026.',
+    year: '2026',
+    flag: '🇸🇮',
+    athletes: [
+      { name: 'Dean Brebrić', km: '35 km', time: '04:12:10', note: '' },
+      { name: 'Goran Saršon', km: '35 km', time: '04:12:10', note: '' },
+      { name: 'Goran Peić-Gavran', km: '35 km', time: '04:12:10', note: '' },
+    ],
+  },
+  {
+    race: 'BakalaRun 2026',
+    date: '25.10.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Luka Puniš', km: '12 km', time: '00:56:36', note: '' },
+      { name: 'Antonio Puniš', km: '12 km', time: '01:00:00', note: '' },
+      { name: 'Marko Horvat', km: '6 km', time: '00:21:54', note: '2. mjesto ukupno' },
+      { name: 'Damir Jurišević', km: '6 km', time: '00:36:32', note: '' },
+    ],
+  },
+  {
+    race: 'Mala Štriga trail – Žlinja (Svetvinčenat)',
+    date: '24.10.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Fran Volović', km: '6 km', time: '00:25:20', note: '1. mjesto ukupno' },
+      { name: 'Đurđica Orepić', km: '6 km', time: '00:31:31', note: '2. mjesto AG 35+' },
+      { name: 'Damir Jurišević', km: '6 km', time: '00:38:07', note: '' },
+    ],
+  },
+  {
     race: 'Ironman 70.3 Plava Laguna Poreč',
     date: '18.10.2026.',
     year: '2026',
@@ -60,7 +234,7 @@ const results = [
     year: '2026',
     flag: '🇩🇰',
     athletes: [
-      { name: 'Marko Horvat', km: '21.1 km', time: '1:15:25', note: '' },
+      { name: 'Marko Horvat', km: '21.1 km', time: '1:15:25', note: '755. od ~40.000' },
       { name: 'Mladen Kerin', km: '21.1 km', time: '1:37:11', note: '' },
     ],
   },
@@ -70,7 +244,7 @@ const results = [
     year: '2026',
     flag: '🇸🇮',
     athletes: [
-      { name: 'Božidar Mihić', km: '25 km', time: '03:10:38', note: '' },
+      { name: 'Božidar Mihić', km: '24.5 km', time: '03:10:38', note: '291./836 ukupno, 22./56 AG' },
     ],
   },
   {
@@ -89,6 +263,7 @@ const results = [
     flag: '🇭🇷',
     athletes: [
       { name: 'Fran Volović', km: '10 km', time: '37:39', note: '' },
+      { name: 'Mateo Popić', km: '5.99 km', time: '31:45', note: '120. ukupno' },
     ],
   },
   {
@@ -101,12 +276,35 @@ const results = [
     ],
   },
   {
-    race: 'Figarola plivački maraton Rovinj',
+    race: 'Prvenstvo Hrvatske u sprint triatlonu – Zagreb',
+    date: '13.9.2026.',
+    year: '2026',
+    flag: '🇭🇷',
+    athletes: [
+      { name: 'Fran Volović', km: 'Sprint', time: '1:07:50', note: '2. mjesto M35' },
+      { name: 'Marko Horvat', km: 'Sprint', time: '1:08:16', note: '3. mjesto M35' },
+      { name: 'Zdravko Rajič', km: 'Sprint', time: '1:14:48', note: '6. mjesto' },
+      { name: 'Mladen Kerin', km: 'Sprint', time: '1:15:45', note: '5. mjesto M45' },
+      { name: 'Dean Brebrić', km: 'Sprint', time: '1:16:37', note: '7. mjesto' },
+      { name: 'Mate Ćutuk', km: 'Sprint', time: '1:22:07', note: '8. mjesto' },
+    ],
+  },
+  {
+    race: 'IRONMAN 70.3 World Championship Nice',
+    date: '12–13.9.2026.',
+    year: '2026',
+    flag: '🇫🇷',
+    athletes: [
+      { name: 'Đurđica Orepić', km: '113 km', time: '—', note: '10. mjesto AG' },
+    ],
+  },
+  {
+    race: '27. Plivački maraton Sveta Eufemija – Rovinj',
     date: '12.9.2026.',
     year: '2026',
     flag: '🇭🇷',
     athletes: [
-      { name: 'Božidar Mihić', km: '1.5 km', time: '30:37', note: '22. ukupno / 3. AG' },
+      { name: 'Božidar Mihić', km: '1.5 km', time: '30:34.7', note: '22. ukupno / 3. AG' },
     ],
   },
   {
@@ -128,6 +326,15 @@ const results = [
     flag: '🇸🇮',
     athletes: [
       { name: 'Damir Jurišević', km: '10.5 km', time: '1:53:36', note: '' },
+    ],
+  },
+  {
+    race: 'IRONMAN Leeds (duatlon)',
+    date: 'kolovoz 2026.',
+    year: '2026',
+    flag: '🇬🇧',
+    athletes: [
+      { name: 'Mislav Kemec', km: '222 km (bez plivanja)', time: '9:08:15', note: '11. AG, 45. ukupno' },
     ],
   },
   {

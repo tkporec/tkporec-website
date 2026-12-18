@@ -9,9 +9,8 @@ const features = [
 ]
 
 const schedule = [
-  { time: 'Veljača 2026', event: 'Otvaranje prijava', icon: '📋' },
-  { time: '15.05.2026.', event: 'Redovne prijave', icon: '📝' },
-  { time: '31.05.2026.', event: 'Utrka', icon: '🚦' },
+  { time: '18.12.2026.', event: 'Otvaranje prijava', icon: '📋' },
+  { time: '23.05.2027.', event: 'Utrka', icon: '🚦' },
   { time: 'Ubrzo nakon završetka utrke', event: 'Proglašenje pobjednika', icon: '🏆' },
 ]
 
@@ -48,32 +47,14 @@ export default function OurRace() {
             overflow: 'hidden',
             position: 'relative',
             marginBottom: 64,
-            aspectRatio: '16/6',
-            minHeight: 280,
+            aspectRatio: '3/2',
           }}
         >
           <img
-            src="/3porec-poster.jpg.jpg"
-            alt="3Poreč Triatlon"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            src="/3porec-2027.jpg"
+            alt="3Poreč Triathlon 2027 – Triatlon za sve i Sprint (750m → 20km → 5km), 23.05.2027., Poreč"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'linear-gradient(90deg, rgba(0,10,40,0.85) 0%, rgba(0,0,0,0.3) 100%)',
-            display: 'flex', alignItems: 'center',
-          }}>
-            <div style={{ padding: '0 48px' }}>
-              <div style={{ color: 'var(--accent)', fontWeight: 700, fontSize: 13, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 8 }}>
-                Sprint Triatlon
-              </div>
-              <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(36px, 5vw, 64px)', color: '#fff', lineHeight: 1 }}>
-                3POREČ 2026
-              </div>
-              <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: 16, marginTop: 8 }}>
-                750m → 20km → 5km &nbsp;·&nbsp; Poreč, Hrvatska
-              </div>
-            </div>
-          </div>
         </motion.div>
 
         {/* Features */}
@@ -163,10 +144,12 @@ export default function OurRace() {
             </div>
             <p style={{ opacity: 0.85, lineHeight: 1.7, marginBottom: 28, fontSize: 15 }}>
               Pripremi se, startaj i prelazi cilj na vlastitoj obali.
-              Prijave za 3Poreč su otvorene.
+              Prijave za 3Poreč 2027 su otvorene — utrka je 23. svibnja 2027.
             </p>
             <a
-              href="#contact"
+              href="https://fb.me/e/6wmMTEZZi"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn"
               style={{
                 background: 'var(--accent)',
@@ -174,27 +157,23 @@ export default function OurRace() {
                 width: '100%',
                 justifyContent: 'center',
                 fontSize: 15,
+                gap: 8,
               }}
             >
-              Prijavi me za info →
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              Prijave i info — Facebook event →
             </a>
-            <div style={{ marginTop: 16, opacity: 0.65, fontSize: 13 }}>
-              Besplatne obavijesti o otvaranju prijava
-            </div>
             <a
-              href="https://fb.me/e/7J86dlqo6"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
               style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                marginTop: 14, color: 'rgba(255,255,255,0.7)', fontSize: 13,
+                display: 'inline-block',
+                marginTop: 16, color: 'rgba(255,255,255,0.7)', fontSize: 13,
                 textDecoration: 'underline', textUnderlineOffset: 3,
               }}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-              Facebook event →
+              Imaš pitanje? Javi nam se →
             </a>
           </motion.div>
         </div>

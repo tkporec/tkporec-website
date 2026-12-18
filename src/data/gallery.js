@@ -36,6 +36,9 @@ export const galleryImages = [
   { src: 'IMG-e23f515df4f0242f8b1bb399cbdfc0cc-V.jpg', alt: 'Ironman 70.3 Plava Laguna Poreč 2026 – Pozdrav navijačima na trkačkoj dionici' },
   { src: 'IMG-ec1229cfaf244e83fe09192fe5fb16f4-V.jpg', alt: 'Ironman 70.3 Plava Laguna Poreč 2026 – Natjecatelj TK Poreč na stazi' },
   { src: 'IMG-f188a4fe49465c2e95c91de9f5de2dde-V.jpg', alt: 'Ironman 70.3 Plava Laguna Poreč 2026 – Trčanje kroz Plavu Lagunu' },
+  { src: '746067843_122241676412280053_5334843910309094386_n.jpg', alt: 'Članovi TK Poreč u klupskim dresovima nakon utrke' },
+  { src: '839226517_122253094466280053_3665667365326554257_n.jpg', alt: 'ISTRIA300 – TK Poreč prije starta' },
+  { src: '851290872_17968055106192176_1892927485714556162_n.jpg', alt: 'Ironman 70.3 Plava Laguna Poreč 2026 – Ekipa TK Poreč na ulazu u plivanje' },
 ]
 
 export function thumbUrl(img) {
