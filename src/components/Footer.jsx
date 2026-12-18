@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 
 export default function Footer() {
+  const prefix = window.location.pathname.replace(/\/+$/, '') === '/donacije' ? '/' : ''
   const year = new Date().getFullYear()
   return (
     <footer style={{
@@ -41,7 +42,7 @@ export default function Footer() {
               { label: 'Naša utrka', href: '#our-race' },
               { label: 'Kontakt', href: '#contact' },
             ].map((l) => (
-              <a key={l.href} href={l.href} style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, fontWeight: 500, transition: 'color 0.2s' }}
+              <a key={l.href} href={prefix + l.href} style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, fontWeight: 500, transition: 'color 0.2s' }}
                 onMouseOver={e => e.target.style.color = '#fff'}
                 onMouseOut={e => e.target.style.color = 'rgba(255,255,255,0.5)'}
               >

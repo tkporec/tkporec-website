@@ -10,13 +10,17 @@ const links = [
   { label: 'Kontakt', href: '#contact' },
 ]
 
+const onDonations = () => window.location.pathname.replace(/\/+$/, '') === '/donacije'
+
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
+  const subpage = onDonations()
+  const [scrollY, setScrollY] = useState(false)
+  const scrolled = scrollY || subpage
   const [menuOpen, setMenuOpen] = useState(false)
-  const [active, setActive] = useState('#home')
+  const [active, setActive] = useState(onDonations() ? '' : '#home')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrollY(window.scrollY > 40)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -48,7 +52,7 @@ export default function Navbar() {
     >
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Logo */}
-        <a href="#home" onClick={() => handleNav('#home')} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <a href={subpage ? '/#home' : '#home'} onClick={() => handleNav('#home')} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <img
             src="/tkp.png"
             alt="TK Poreč"
@@ -86,10 +90,17 @@ export default function Navbar() {
             </button>
           ))}
           <a
+            href="/donacije"
+            className="btn nav-support"
+            style={{ marginLeft: 8, padding: '8px 16px', fontSize: 13, border: '2px solid var(--accent)', color: 'var(--accent)', background: 'transparent' }}
+          >
+            Podrži klub
+          </a>
+          <a
             href="#contact"
             onClick={(e) => { e.preventDefault(); handleNav('#contact') }}
             className="btn btn-primary"
-            style={{ marginLeft: 8, padding: '10px 20px', fontSize: 13 }}
+            style={{ padding: '10px 20px', fontSize: 13 }}
           >
             Pridruži se →
           </a>
@@ -146,10 +157,17 @@ export default function Navbar() {
                 </button>
               ))}
               <a
+                href="/donacije"
+                className="btn nav-support"
+                style={{ marginTop: 12, justifyContent: 'center', border: '2px solid var(--accent)', color: 'var(--accent)', background: 'transparent' }}
+              >
+                Podrži klub
+              </a>
+              <a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); handleNav('#contact') }}
                 className="btn btn-primary"
-                style={{ marginTop: 12, justifyContent: 'center' }}
+                style={{ marginTop: 8, justifyContent: 'center' }}
               >
                 Pridruži se →
               </a>
@@ -159,6 +177,8 @@ export default function Navbar() {
       </AnimatePresence>
 
       <style>{`
+        .nav-support:hover { background: var(--accent) !important; color: #fff !important; }
+        @media (max-width: 1100px) { .desktop-nav { gap: 2px !important; } .desktop-nav button { padding: 8px 9px !important; } }
         @media (max-width: 768px) {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: block !important; }

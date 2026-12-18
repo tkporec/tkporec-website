@@ -9,8 +9,19 @@ import Gallery from './components/Gallery'
 import OurRace from './components/OurRace'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Donations from './components/Donations'
 
 function App() {
+  const path = window.location.pathname.replace(/\/+$/, "")
+  if (path === "/donacije") {
+    return (
+      <>
+        <Navbar />
+        <Donations />
+        <Footer />
+      </>
+    )
+  }
   return (
     <>
       <Navbar />
