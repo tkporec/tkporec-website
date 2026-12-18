@@ -17,7 +17,7 @@ export default function Navbar() {
   const [scrollY, setScrollY] = useState(false)
   const scrolled = scrollY || subpage
   const [menuOpen, setMenuOpen] = useState(false)
-  const [active, setActive] = useState(onDonations() ? '' : '#home')
+  const [active, setActive] = useState(onDonations() ? '' : (window.location.hash || '#home'))
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY > 40)
@@ -25,9 +25,26 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Arriving from a subpage (e.g. /#our-race): scroll once the sections exist.
+  useEffect(() => {
+    if (subpage || !window.location.hash) return
+    const jump = () => {
+      const el = document.querySelector(window.location.hash)
+      if (el) el.scrollIntoView({ behavior: 'instant' })
+    }
+    // Twice: the second pass corrects for images that shift the layout.
+    const timers = [setTimeout(jump, 150), setTimeout(jump, 900)]
+    return () => timers.forEach(clearTimeout)
+  }, [subpage])
+
   const handleNav = (href) => {
     setActive(href)
     setMenuOpen(false)
+    // Sections live on the home page; from a subpage go there first.
+    if (subpage) {
+      window.location.href = '/' + href
+      return
+    }
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
